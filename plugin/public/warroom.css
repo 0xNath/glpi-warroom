@@ -1,0 +1,131 @@
+/* glpi-warroom styles — Self-Service Incident Banner & Internal Status Page */
+
+.warroom-banner-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0.75rem 0 1.25rem;
+}
+
+.warroom-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 6px;
+    border-left: 5px solid #d97706;
+    background: #fffbeb;
+    color: #1f2937;
+}
+
+.warroom-severity-sev1 {
+    border-left-color: #dc2626;
+    background: #fef2f2;
+}
+
+.warroom-severity-sev2 {
+    border-left-color: #d97706;
+    background: #fffbeb;
+}
+
+.warroom-severity-sev3 {
+    border-left-color: #2563eb;
+    background: #eff6ff;
+}
+
+.warroom-badge {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    background: #1f2937;
+    color: #ffffff;
+}
+
+.warroom-banner-summary {
+    margin: 0.35rem 0 0;
+    font-size: 0.92rem;
+}
+
+.warroom-banner-services {
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: #4b5563;
+}
+
+.warroom-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.warroom-impacted-btn {
+    padding: 0.45rem 0.9rem;
+    border: 0;
+    border-radius: 4px;
+    background: #dc2626;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.warroom-impacted-btn:disabled {
+    background: #16a34a;
+    cursor: default;
+}
+
+.warroom-impact-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.warroom-status-page {
+    max-width: 960px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.warroom-overall {
+    padding: 1.25rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    background: #16a34a;
+}
+
+.warroom-overall.warroom-status-maintenance { background: #2563eb; }
+.warroom-overall.warroom-status-degraded { background: #d97706; }
+.warroom-overall.warroom-status-partial_outage { background: #ea580c; }
+.warroom-overall.warroom-status-major_outage { background: #dc2626; }
+
+.warroom-service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+}
+
+.warroom-service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.warroom-service-item:last-child {
+    border-bottom: 0;
+}
+
+.warroom-service-pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #e5e7eb;
+}

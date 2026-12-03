@@ -1,0 +1,16 @@
+# Dependencies & tooling
+vendor/
+node_modules/
+.phpunit.result.cache
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Logs & temporary files
+*.log
+/tmp/
