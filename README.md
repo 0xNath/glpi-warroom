@@ -12,10 +12,6 @@ health per entity, run major incidents with clear crisis roles and timelines, de
 duplicate Self-Service tickets with a live **"I'm impacted"** banner, and export
 secret-redacted Markdown post-mortems.
 
-| | |
-|---|---|
-| ![Internal Service Status page with active SEV1 major incident and business service health](docs/img/status-page.png) | ![Self-Service incident banners with 1-click "I'm impacted" ticket deflection](docs/img/self-service-banner.png) |
-
 ## Features
 
 - **Business Services & Status Page**: model internal services (`operational`, `degraded`,
