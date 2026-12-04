@@ -30,8 +30,8 @@ function plugin_warroom_install(): bool
                 `status` varchar(32) NOT NULL DEFAULT 'operational',
                 `entities_id` int {$signKey} NOT NULL DEFAULT 0,
                 `is_recursive` tinyint(1) NOT NULL DEFAULT 0,
-                `created_at` datetime NOT NULL,
-                `updated_at` datetime NOT NULL,
+                `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (`id`),
                 KEY `entities_id` (`entities_id`),
                 KEY `status` (`status`)
@@ -51,10 +51,10 @@ function plugin_warroom_install(): bool
                 `tickets_id` int {$signKey} DEFAULT NULL,
                 `impact_count` int unsigned NOT NULL DEFAULT 0,
                 `deflected_tickets_count` int unsigned NOT NULL DEFAULT 0,
-                `started_at` datetime NOT NULL,
-                `resolved_at` datetime DEFAULT NULL,
+                `started_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                `resolved_at` timestamp NULL DEFAULT NULL,
                 `created_by` int {$signKey} NOT NULL DEFAULT 0,
-                `updated_at` datetime NOT NULL,
+                `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (`id`),
                 KEY `entities_id` (`entities_id`),
                 KEY `status` (`status`),
@@ -78,7 +78,7 @@ function plugin_warroom_install(): bool
                 `incident_id` int {$signKey} NOT NULL,
                 `role` varchar(32) NOT NULL,
                 `users_id` int {$signKey} NOT NULL,
-                `assigned_at` datetime NOT NULL,
+                `assigned_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `incident_role` (`incident_id`, `role`),
                 KEY `users_id` (`users_id`)
@@ -92,7 +92,7 @@ function plugin_warroom_install(): bool
                 `visibility` varchar(16) NOT NULL DEFAULT 'internal',
                 `author_id` int {$signKey} NOT NULL DEFAULT 0,
                 `message` text NOT NULL,
-                `created_at` datetime NOT NULL,
+                `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (`id`),
                 KEY `incident_created` (`incident_id`, `created_at`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation} ROW_FORMAT=DYNAMIC;
@@ -103,7 +103,7 @@ function plugin_warroom_install(): bool
                 `incident_id` int {$signKey} NOT NULL,
                 `users_id` int {$signKey} NOT NULL,
                 `note` varchar(500) DEFAULT NULL,
-                `created_at` datetime NOT NULL,
+                `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `incident_user` (`incident_id`, `users_id`),
                 KEY `users_id` (`users_id`)
