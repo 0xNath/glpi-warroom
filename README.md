@@ -12,6 +12,12 @@ health per entity, run major incidents with clear crisis roles and timelines, de
 duplicate Self-Service tickets with a live **"I'm impacted"** banner, and export
 secret-redacted Markdown post-mortems.
 
+## Screenshots (GLPI 12)
+
+| Internal Service Status Page | Active Major Incident Banner on GLPI Central |
+|---|---|
+| ![GLPI 12 Internal Service Status Page with active SEV1 incident and business services](docs/img/status-page.png) | ![GLPI 12 live SEV1 major incident banner with I'm impacted deflection button](docs/img/self-service-banner.png) |
+
 ## Features
 
 - **Business Services & Status Page**: model internal services (`operational`, `degraded`,

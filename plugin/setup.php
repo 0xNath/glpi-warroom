@@ -65,8 +65,12 @@ function plugin_init_warroom(): void
 {
     global $PLUGIN_HOOKS;
 
-    // CSRF compliance for GLPI's built-in CSRF protection.
-    $PLUGIN_HOOKS[Hooks::CSRF_COMPLIANT]['warroom'] = true;
+    // CSRF compliance for GLPI 11 (constant removed in GLPI 12 where CSRF is built-in).
+    if (defined(Hooks::class . '::CSRF_COMPLIANT')) {
+        $PLUGIN_HOOKS[Hooks::CSRF_COMPLIANT]['warroom'] = true;
+    } else {
+        $PLUGIN_HOOKS['csrf_compliant']['warroom'] = true;
+    }
 
     // GLPI deactivates a plugin permanently if its init throws. Always fail open so
     // transient opcache states or missing optional integrations never break GLPI.
