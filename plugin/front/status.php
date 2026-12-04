@@ -41,7 +41,10 @@ $resolvedIncidents = array_values(array_filter(
 $enrichedServices = $serviceMgr->withEffectiveStatuses($services, $activeIncidents);
 $overallStatus = Service::aggregateStatus($enrichedServices);
 $banners = $bannerMgr->buildForUser($userId, $activeEntities, $ancestorEntities);
-$csrf = method_exists('Session', 'getNewCSRFToken') ? (string) \Session::getNewCSRFToken() : '';
+$csrf = (!defined('GLPI_VERSION') || version_compare((string) GLPI_VERSION, '12.0.0', '<'))
+    && method_exists('Session', 'getNewCSRFToken')
+    ? (string) \Session::getNewCSRFToken()
+    : '';
 
 $e = static fn (string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 

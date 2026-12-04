@@ -108,7 +108,10 @@ function plugin_warroom_display_banner(): void
             return;
         }
 
-        $csrf = method_exists('Session', 'getNewCSRFToken') ? (string) \Session::getNewCSRFToken() : '';
+        $csrf = (!defined('GLPI_VERSION') || version_compare((string) GLPI_VERSION, '12.0.0', '<'))
+            && method_exists('Session', 'getNewCSRFToken')
+            ? (string) \Session::getNewCSRFToken()
+            : '';
         echo $banner->renderHtml(
             $items,
             '/plugins/warroom/ajax/impacted.php',
