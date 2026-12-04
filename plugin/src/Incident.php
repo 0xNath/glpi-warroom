@@ -25,6 +25,7 @@ final class Incident
     public const ROLE_COMMANDER  = 'commander';
     public const ROLE_COMMS_LEAD = 'comms_lead';
     public const ROLE_TECH_LEAD  = 'tech_lead';
+    public const ROLE_SCRIBE     = 'scribe';
 
     /** @var list<string> */
     public const ACTIVE_STATUSES = [
@@ -45,6 +46,7 @@ final class Incident
         self::ROLE_COMMANDER,
         self::ROLE_COMMS_LEAD,
         self::ROLE_TECH_LEAD,
+        self::ROLE_SCRIBE,
     ];
 
     /** @var array<string, list<string>> Allowed lifecycle state transitions. */

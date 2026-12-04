@@ -16,6 +16,7 @@ final class RealtimeBridge
     public const EVENT_INCIDENT_UPDATED  = 'warroom:incident_updated';
     public const EVENT_INCIDENT_RESOLVED = 'warroom:incident_resolved';
     public const EVENT_IMPACT_UPDATED    = 'warroom:impact_updated';
+    public const EVENT_TIMELINE_ENTRY    = 'warroom:timeline_entry';
 
     /** @var callable(string, string): bool|null */
     private $publisher;

@@ -17,6 +17,8 @@ final class TimelineEntry
     public const TYPE_ROLE_CHANGE   = 'role_change';
     public const TYPE_ACTION_ITEM   = 'action_item';
     public const TYPE_COMMS         = 'comms';
+    public const TYPE_DECISION      = 'decision';
+    public const TYPE_DYNATRACE     = 'dynatrace';
     public const TYPE_SYSTEM        = 'system';
 
     public const VISIBILITY_INTERNAL = 'internal';
@@ -29,6 +31,8 @@ final class TimelineEntry
         self::TYPE_ROLE_CHANGE,
         self::TYPE_ACTION_ITEM,
         self::TYPE_COMMS,
+        self::TYPE_DECISION,
+        self::TYPE_DYNATRACE,
         self::TYPE_SYSTEM,
     ];
 

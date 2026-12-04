@@ -20,27 +20,35 @@ secret-redacted Markdown post-mortems.
 
 ## Features
 
+- **Crisis Command Center UI (`v0.2.0`)**: native GLPI 11/12 Tabler incident war room
+  dashboard (`front/warroom.php`, `public/css/warroom.css`, `public/js/warroom.js`)
+  displaying active SEV1/SEV2 crises, ICS role assignments (`commander`, `tech_lead`,
+  `comms_lead`, `scribe`), live stakeholder update cadence countdowns with overdue warning
+  badges, interactive timeline filters (`decisions`, `actions`, `comms`, `Dynatrace`), and
+  impacted business services status badges — 100% strict CSP compliant.
+- **Stakeholder Communication Cadence & FR/EN Templates (`v0.2.0`)**: deterministic
+  cadence tracker (`CommCadence` — defaults: SEV1 every 15 min, SEV2 every 30 min, SEV3
+  every 60 min, configurable) returning `on_track`, `due_soon`, or `overdue`, paired with
+  structured FR/EN status-update templates (`CommTemplate`: `investigating`, `identified`,
+  `monitoring`, `resolved`) that automatically scrub secrets and PII via fail-open
+  `SecretGuard` / `glpi-documentaliste` + built-in `FallbackRedactor`.
+- **Blameless Post-Mortem Exporter (`v0.2.0`)**: structured Markdown and JSON export
+  (`PostmortemExporter`) with Executive Summary, MTTD/MTTA/MTTR & impact metrics,
+  Chronological Redacted Timeline, Contributing Factors & 5-Whys structure, owned/dated
+  Action Items, and "What Went Well" section — guaranteeing zero internal-only notes or
+  raw secrets leak into external customer-safe summaries.
+- **Fail-Open Ecosystem Bridges (`v0.2.0`)**: `EcosystemBridge` connects to `glpi-oncall`
+  (on-call commander suggestions), `glpi-chatbridge` (scrubbed stakeholder update blasts),
+  `glpi-realtime` (live banner & timeline streaming), `glpi-siem-bridge` (severity
+  transition audit logging), and `glpi-cmdb-drift` (impacted service configuration drifts).
 - **Business Services & Status Page**: model internal services (`operational`, `degraded`,
   `partial_outage`, `major_outage`, `maintenance`) scoped by GLPI entity (with recursive
   inheritance), compute worst-case service health automatically, and display a clean
   internal status page (`front/status.php`).
-- **Major Incident War Room**: link incidents to GLPI `Problem` and/or `Ticket` records,
-  assign crisis roles (`commander`, `comms_lead`, `tech_lead`), enforce structured status
-  transitions (`investigating` -> `identified` -> `monitoring` -> `resolved` ->
-  `postmortem`), and maintain a chronological timeline with `public` and `internal` entries.
 - **Self-Service Incident Banner & Ticket Deflection**: surface active major incidents on
   Self-Service pages with a 1-click **"I'm impacted"** button (`ajax/impacted.php`) that
   subscribes the user to resolution updates and increments the deduplicated impact and
   deflection counters instead of flooding the helpdesk with duplicate tickets.
-- **Live Updates via `glpi-realtime`**: when [`glpi-realtime`](https://github.com/0xNath/glpi-realtime)
-  is installed, banner and impact-count updates broadcast through Valkey so open
-  Self-Service tabs update immediately without reload.
-- **Post-Mortem Export & RGPD/Secret Redaction**: export structured Markdown post-mortems
-  (duration, impact & deflection metrics, roles, root cause, chronological timeline, action
-  items). Automatically redacts secrets and PII using
-  [`glpi-documentaliste`](https://github.com/0xNath/glpi-documentaliste)
-  (`GlpiPlugin\Documentaliste\Detector\SensitiveContentDetector::redact()`) when installed,
-  with a built-in fallback redactor otherwise.
 - **Optional AI Drafting via `glpi-hive`**: enqueue pre-redacted incident data into
   [`glpi-hive`](https://github.com/0xNath/glpi-hive) (`ai:jobs`) to draft executive
   summaries and action items asynchronously.

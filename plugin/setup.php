@@ -15,7 +15,7 @@ use Glpi\Plugin\Hooks;
 use GlpiPlugin\Warroom\Banner;
 use GlpiPlugin\Warroom\DbStorage;
 
-define('PLUGIN_WARROOM_VERSION', '0.1.0');
+define('PLUGIN_WARROOM_VERSION', '0.2.0');
 define('PLUGIN_WARROOM_MIN_GLPI', '11.0.0');
 define('PLUGIN_WARROOM_MAX_GLPI', '12.0.99');
 
